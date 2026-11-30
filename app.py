@@ -29,6 +29,7 @@ from calendar_reader import (
     detect_conflicts,
 )
 from demo_data import DEMO_EMAILS, DEMO_MEETINGS
+from agent_trace import save_analysis_trace
 
 
 # ---------------------------------------------------------
@@ -86,6 +87,7 @@ DEFAULTS = {
     "email_to_analyze": "",
     "last_analysis": None,
     "last_analysis_mode": "",
+    "last_trace": None,
     "gmail_error": "",
     "calendar_error": "",
 }
@@ -740,6 +742,22 @@ elif page == "🧠 AI Email Analyzer":
                 st.session_state.last_analysis = analysis
                 st.session_state.last_analysis_mode = mode
 
+                # SAVE EXECUTION TRACE
+                try:
+                    st.session_state.last_trace = save_analysis_trace(
+                        email_text,
+                        analysis,
+                        mode,
+                        app_mode,
+                    )
+
+                except Exception as exc:
+                    st.session_state.last_trace = None
+                    st.warning(
+                        f"Could not save execution trace: {exc}"
+                    )
+
+    # DISPLAY ANALYSIS RESULTS
     analysis = st.session_state.last_analysis
 
     if analysis:
@@ -750,18 +768,40 @@ elif page == "🧠 AI Email Analyzer":
             f"Analysis source: {st.session_state.last_analysis_mode}"
         )
 
+        # AGENT EXECUTION TRACE
+        if st.session_state.last_trace:
+
+            st.markdown("### 🤖 Agent Execution Trace")
+
+            st.json(st.session_state.last_trace)
+
+            st.download_button(
+                "📥 Download Execution Trace (JSON)",
+                data=__import__("json").dumps(
+                    st.session_state.last_trace,
+                    indent=4,
+                    ensure_ascii=False,
+                ),
+                file_name="MailMate_AI_Execution_Trace.json",
+                mime="application/json",
+            )
+
+        # ANALYSIS METRICS
         a, b, c = st.columns(3)
 
         a.metric("Priority", analysis.priority)
         b.metric("Important", analysis.important)
         c.metric("Category", analysis.category)
 
+        # SUMMARY
         st.markdown("### Summary")
         st.write(analysis.summary)
 
+        # REASON
         st.markdown("### Why this priority?")
         st.write(analysis.reason)
 
+        # TASKS AND DEADLINES
         col1, col2 = st.columns(2)
 
         with col1:
@@ -784,9 +824,11 @@ elif page == "🧠 AI Email Analyzer":
             else:
                 st.write("No deadlines identified.")
 
+        # SUGGESTED ACTION
         st.markdown("### Suggested action")
         st.write(analysis.suggested_action)
 
+        # SUGGESTED REPLY
         st.markdown("### Suggested reply")
 
         st.text_area(
@@ -796,6 +838,7 @@ elif page == "🧠 AI Email Analyzer":
             key="reply_draft_display",
         )
 
+        # PDF DOWNLOAD
         st.download_button(
             "⬇️ Download analysis as PDF",
             data=create_pdf(analysis),
@@ -803,6 +846,7 @@ elif page == "🧠 AI Email Analyzer":
             mime="application/pdf",
         )
 
+        # TXT REPORT
         txt_report = (
             f"Summary: {analysis.summary}\n"
             f"Priority: {analysis.priority}\n"
@@ -820,8 +864,6 @@ elif page == "🧠 AI Email Analyzer":
             file_name="MailMate_AI_Analysis.txt",
             mime="text/plain",
         )
-
-
 # ---------------------------------------------------------
 # GOOGLE CALENDAR
 # ---------------------------------------------------------
