@@ -92,8 +92,6 @@ MailMate AI addresses this problem by using Artificial Intelligence to analyze e
     ├── SAFETY.md
     └── LICENSE
 
-## ⚙️ Installation and Setup
-cense
 
 ## ⚙️ Installation and Setup
 
