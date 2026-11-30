@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# MailMate AI security
+.env.*
+!.env.example
+credentials.json
+token.json
+client_secret.json
+*.pem
+
+# Project editor files
+.vscode/
