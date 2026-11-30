@@ -70,26 +70,30 @@ MailMate AI addresses this problem by using Artificial Intelligence to analyze e
 - Display results in a user-friendly interface.
 
 
+
 ## 📂 Project Structure
 
-MailMate-AI/
-│
-├── app.py                 # Main Streamlit application
-├── agent_trace.py         # Records agent execution traces
-├── calendar_reader.py    # Google Calendar integration
-├── gmail_reader.py       # Gmail integration
-├── email_priority.py     # Email priority detection
-├── free_summarizer.py    # Email summarization and fallback
-├── demo_data.py          # Sample data for Demo Mode
-├── test_calendar.py      # Calendar testing
-│
-├── .env.example          # Example environment variables
-├── .gitignore            # Files excluded from Git
-├── requirements.txt      # Python dependencies
-├── README.md             # Project documentation
-├── AGENT.md              # Agent behaviour and workflow
-├── SAFETY.md             # Safety limitations
-└── LICENSE               # MIT License
+    MailMate-AI/
+    │
+    ├── app.py
+    ├── agent_trace.py
+    ├── calendar_reader.py
+    ├── gmail_reader.py
+    ├── email_priority.py
+    ├── free_summarizer.py
+    ├── demo_data.py
+    ├── test_calendar.py
+    │
+    ├── .env.example
+    ├── .gitignore
+    ├── requirements.txt
+    ├── README.md
+    ├── AGENT.md
+    ├── SAFETY.md
+    └── LICENSE
+
+## ⚙️ Installation and Setup
+cense
 
 ## ⚙️ Installation and Setup
 
