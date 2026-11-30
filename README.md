@@ -69,20 +69,27 @@ MailMate AI addresses this problem by using Artificial Intelligence to analyze e
 - Integrate all project modules.
 - Display results in a user-friendly interface.
 
-## 🏗️ Project Structure
 
-```text
+## 📂 Project Structure
+
 MailMate-AI/
 │
-├── app.py
-├── gmail_reader.py
-├── free_summarizer.py
-├── email_priority.py
-├── requirements.txt
-├── README.md
-├── LICENSE
-└── .gitignore
-```
+├── app.py                 # Main Streamlit application
+├── agent_trace.py         # Records agent execution traces
+├── calendar_reader.py    # Google Calendar integration
+├── gmail_reader.py       # Gmail integration
+├── email_priority.py     # Email priority detection
+├── free_summarizer.py    # Email summarization and fallback
+├── demo_data.py          # Sample data for Demo Mode
+├── test_calendar.py      # Calendar testing
+│
+├── .env.example          # Example environment variables
+├── .gitignore            # Files excluded from Git
+├── requirements.txt      # Python dependencies
+├── README.md             # Project documentation
+├── AGENT.md              # Agent behaviour and workflow
+├── SAFETY.md             # Safety limitations
+└── LICENSE               # MIT License
 
 ## ⚙️ Installation and Setup
 
@@ -168,3 +175,19 @@ The application provides:
 ---
 
 **MailMate AI – Making Email Management Smarter, Faster and Easier.**
+## ⚠️ Current Implementation Status and Limitations
+
+MailMate AI currently provides Gmail integration, email analysis,
+priority detection, task and deadline extraction, suggested replies,
+Google Calendar integration, and execution trace generation.
+
+Email analysis currently requires manual user interaction.
+A complete unattended agent workflow that automatically runs
+from a trigger to a final result without manual interaction
+has not yet been implemented.
+
+Execution traces record analysis decisions, tool-call information,
+and results. They do not store the complete email body.
+Instead, they store a content fingerprint and character count.
+
+Demo Mode uses sample data and does not require a Google account.
