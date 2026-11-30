@@ -231,3 +231,7 @@ client_secret.json
 
 # Project editor files
 .vscode/
+# MailMate AI Google authentication tokens
+gmail_token.json
+calendar_token.json
+*_token.json
